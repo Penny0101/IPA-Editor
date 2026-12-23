@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>IPA Patcher</title>
+    <title>IPA Editor</title>
     <script>
 /* fflate 0.8.2 (MIT) - inlined for self-containment */
 /**
@@ -5466,64 +5466,87 @@ window.ZsignWasmClient = module.exports.ZsignWasmClient;
       body{margin:0;background:var(--bg);color:var(--text);
         font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
         font-size:15px;line-height:1.55}
-      main{max-width:680px;margin:0 auto;padding:20px 16px 48px}
-      h1{font-size:22px;margin:0;letter-spacing:.01em}
-      .sub{color:var(--muted);font-size:13px;margin:2px 0 18px}
-      section{background:var(--card);border:1px solid var(--line);border-radius:10px;
-        padding:14px;margin-bottom:12px}
+      main{max-width:680px;margin:0 auto;
+        padding:20px max(16px,env(safe-area-inset-left)) calc(48px + env(safe-area-inset-bottom))}
+      h1{font-size:24px;margin:0;letter-spacing:.01em}
+      .sub{color:var(--muted);font-size:13px;margin:4px 0 18px}
+      .grid{display:grid;grid-template-columns:1fr;gap:12px}
+      section{background:var(--card);border:1px solid var(--line);border-radius:12px;
+        padding:16px;margin:0;min-width:0}
       h2{font-size:13px;margin:0 0 10px;color:var(--muted);font-weight:700;letter-spacing:.04em}
-      .drop{border:1.5px dashed var(--line);border-radius:8px;padding:18px 12px;text-align:center;
-        cursor:pointer;color:var(--muted);font-size:14px;min-height:56px;
+      .drop{border:1.5px dashed var(--line);border-radius:10px;padding:18px 12px;text-align:center;
+        cursor:pointer;color:var(--muted);font-size:14px;min-height:60px;
         display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+      .drop:hover,.drop:focus-visible{border-color:var(--accent);color:var(--text)}
       .drop.over{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
       .drop strong{color:var(--text);font-size:14px;word-break:break-all}
       .drop .size{font-size:12px}
       input[type=file]{display:none}
       .chips{display:flex;flex-direction:column;gap:6px;margin-top:10px}
       .chip{display:flex;align-items:center;gap:8px;background:var(--accent-soft);
-        border-radius:6px;padding:6px 8px 6px 10px;font-size:13px}
-      .chip span{flex:1;word-break:break-all}
+        border-radius:8px;padding:6px 8px 6px 10px;font-size:13px}
+      .chip span{flex:1;word-break:break-all;min-width:0}
       .chip .sz{color:var(--muted);font-size:12px;flex:none}
       .chip button{flex:none;border:0;background:transparent;color:var(--danger);
-        font-size:16px;line-height:1;min-width:36px;min-height:36px;cursor:pointer;border-radius:6px}
+        font-size:16px;line-height:1;min-width:40px;min-height:40px;cursor:pointer;border-radius:8px}
       textarea,input[type=text],input[type=password],select{
-        width:100%;border:1px solid var(--line);border-radius:6px;background:var(--card);
-        color:var(--text);padding:9px 10px;font-size:14px;min-height:40px;font-family:inherit}
-      textarea{resize:vertical;min-height:58px}
-      label.field{display:block;margin-top:10px;font-size:13px;color:var(--muted)}
+        width:100%;border:1px solid var(--line);border-radius:8px;background:var(--card);
+        color:var(--text);padding:10px 12px;font-size:16px;min-height:44px;font-family:inherit}
+      textarea{resize:vertical;min-height:62px}
+      label.field{display:block;margin-top:10px;font-size:13px;color:var(--muted);min-width:0}
       label.field input,label.field select{margin-top:4px}
-      .row{display:flex;gap:8px}
-      .row>*{flex:1}
+      .row{display:flex;gap:10px;flex-wrap:wrap}
+      .row>*{flex:1 1 160px}
       .btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--text);
-        border-radius:8px;padding:10px 14px;font-size:14px;min-height:44px;cursor:pointer;font-family:inherit}
+        border-radius:10px;padding:10px 14px;font-size:15px;min-height:48px;cursor:pointer;font-family:inherit}
       .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
       .btn:disabled{opacity:.45;cursor:default}
-      .btn.small{min-height:40px;padding:6px 12px;font-size:13px}
+      .btn.small{min-height:44px;padding:6px 14px;font-size:14px}
       .mt{margin-top:10px}
       .checks{display:flex;flex-direction:column;gap:2px}
-      .checks label{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;min-height:40px;cursor:pointer;font-size:14px}
-      .checks input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent)}
+      .checks label{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;min-height:44px;cursor:pointer;font-size:14px}
+      .checks input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--accent)}
       .checks small{display:block;color:var(--muted);font-size:12px}
-      details{margin-top:4px}
-      summary{cursor:pointer;font-size:14px;font-weight:600;padding:8px 0;min-height:40px}
-      #run{width:100%;font-size:16px;min-height:52px;margin:4px 0 12px}
-      #log{background:var(--log-bg);color:var(--log-text);border-radius:10px;padding:12px 14px;
+      #run{width:100%;font-size:17px;min-height:56px;margin:16px 0 12px;
+        position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;
+        box-shadow:0 6px 20px rgba(0,0,0,.18)}
+      #log{background:var(--log-bg);color:var(--log-text);border-radius:12px;padding:12px 14px;
         font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.7;
-        white-space:pre-wrap;word-break:break-all;max-height:260px;overflow-y:auto;display:none}
+        white-space:pre-wrap;word-break:break-all;max-height:300px;overflow-y:auto;display:none}
       #log .ok{color:#5fd68a}#log .err{color:#ff8a80}#log .warn{color:#ffcf7d}#log .dim{opacity:.6}
-      #result{display:none}
+      #result{display:none;margin-top:12px}
       #result .name{font-weight:700;word-break:break-all}
-      #result .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-      #result .acts .btn{flex:1;min-width:140px;text-align:center;text-decoration:none;
+      #result .acts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+      #result .acts .btn{flex:1;min-width:150px;text-align:center;text-decoration:none;
         display:flex;align-items:center;justify-content:center}
       .note{font-size:12px;color:var(--muted);margin-top:8px}
+      /* iPad */
+      @media (min-width:641px){
+        main{max-width:820px;padding-top:28px}
+        h1{font-size:28px}
+        section{padding:20px}
+        .row>*{flex-basis:200px}
+      }
+      /* PC / iPad横向き: 2カラム */
+      @media (min-width:1025px){
+        main{max-width:1120px}
+        .grid{grid-template-columns:1fr 1fr;align-items:start;gap:16px}
+        #run{position:static;box-shadow:none}
+        .drop{min-height:72px}
+      }
+      /* スマホ: 入力欄は縦積みで押しやすく */
+      @media (max-width:640px){
+        .row>*{flex-basis:100%}
+        #result .acts .btn{min-width:100%}
+      }
     </style>
   </head>
   <body>
     <main>
-      <h1>IPA Patcher</h1>
-      <p class="sub">deb / dylib を IPA に注入し、証明書で署名して出力。処理は端末内のみ。未変更ファイルは展開せずコピーするので、大きなIPAでもメモリを圧迫しません。</p>
+      <h1>IPA Editor</h1>
+      <p class="sub">アプリ名・バンドルIDの変更、deb / dylib の注入、証明書での署名をブラウザ内で行います。処理は端末内のみで、大きなIPAでもメモリを圧迫しません。</p>
 
+      <div class="grid">
       <section>
         <h2>1. IPA</h2>
         <label class="drop" id="ipaDrop" for="ipaFile" tabindex="0">
@@ -5533,7 +5556,21 @@ window.ZsignWasmClient = module.exports.ZsignWasmClient;
       </section>
 
       <section>
-        <h2>2. パッチ（deb / dylib・複数可）</h2>
+        <h2>2. アプリ情報（任意）</h2>
+        <div class="row">
+          <label class="field">アプリ名<input type="text" id="edName" autocomplete="off" placeholder="変更しない場合は空欄" /></label>
+          <label class="field">バンドルID<input type="text" id="edBundle" autocomplete="off" autocapitalize="off" placeholder="変更しない場合は空欄" /></label>
+        </div>
+        <div class="row">
+          <label class="field">バージョン<input type="text" id="edVer" autocomplete="off" placeholder="変更しない場合は空欄" /></label>
+          <label class="field">ビルド番号<input type="text" id="edBuild" autocomplete="off" placeholder="変更しない場合は空欄" /></label>
+          <label class="field">最低iOSバージョン<input type="text" id="edMinOS" placeholder="例: 13.0" autocomplete="off" /></label>
+        </div>
+        <p class="note">IPAを選ぶと、現在の値が薄い文字で表示されます。書き換えたい項目だけ入力してください（空欄の項目は変更しません）。バンドルIDを変えた場合、アプリ拡張（appex）のIDも自動で追従します。</p>
+      </section>
+
+      <section>
+        <h2>3. パッチ（deb / dylib・複数可）</h2>
         <label class="drop" id="patchDrop" for="patchFiles" tabindex="0">
           <span>タップして選択 / ドロップ</span>
         </label>
@@ -5549,7 +5586,7 @@ window.ZsignWasmClient = module.exports.ZsignWasmClient;
       </section>
 
       <section>
-        <h2>3. 証明書（署名）</h2>
+        <h2>4. 証明書（署名）</h2>
         <label class="drop" id="p12Drop" for="p12Input" tabindex="0">
           <span>証明書（.p12 / .pfx）を選択</span>
         </label>
@@ -5568,7 +5605,7 @@ window.ZsignWasmClient = module.exports.ZsignWasmClient;
       </section>
 
       <section>
-        <h2>4. オプション</h2>
+        <h2>5. オプション</h2>
         <div class="checks">
           <label><input type="checkbox" id="optEk" checked />
             <span>ElleKitを自動で追加<small>ElleKit 1.1.3をダウンロードして同梱します（debパッチがある時）</small></span></label>
@@ -5600,17 +5637,9 @@ window.ZsignWasmClient = module.exports.ZsignWasmClient;
             <option value="0">無圧縮</option>
           </select>
         </label>
-        <details>
-          <summary>アプリ情報の編集（任意）</summary>
-          <label class="field">アプリ名<input type="text" id="edName" autocomplete="off" /></label>
-          <label class="field">バンドルID<input type="text" id="edBundle" autocomplete="off" /></label>
-          <div class="row">
-            <label class="field">バージョン<input type="text" id="edVer" autocomplete="off" /></label>
-            <label class="field">ビルド番号<input type="text" id="edBuild" autocomplete="off" /></label>
-          </div>
-          <label class="field">最低iOSバージョン<input type="text" id="edMinOS" placeholder="例: 13.0" autocomplete="off" /></label>
-        </details>
       </section>
+
+      </div>
 
       <button class="btn primary" id="run" type="button">パッチを実行</button>
 
@@ -5775,7 +5804,7 @@ function dosDateTime(d){
    Fileをそのまま共有できるようにしておく。 */
 let lastOpfsName = "";
 async function createSink(estSize, forceBlob, fileName){
-  const opfsName = fileName || "ipa-patcher-out.ipa";
+  const opfsName = fileName || "ipa-editor-out.ipa";
   try {
     if (!forceBlob && navigator.storage && navigator.storage.getDirectory){
       const root = await navigator.storage.getDirectory();
@@ -5790,7 +5819,7 @@ async function createSink(estSize, forceBlob, fileName){
         }
       } catch (e) { /* 下の名前指定の削除へ */ }
       if (!cleaned){
-        for (const n of [opfsName, lastOpfsName, "ipa-patcher-out.ipa"]){
+        for (const n of [opfsName, lastOpfsName, "ipa-editor-out.ipa", "ipa-patcher-out.ipa"]){
           if (n){ try { await root.removeEntry(n); } catch (e) { /* 無ければそのまま */ } }
         }
       }
@@ -6532,7 +6561,30 @@ bindDrop($("#ipaDrop"), $("#ipaFile"), files => {
   const s = document.createElement("strong"); s.textContent = ipaFile.name;
   const z = document.createElement("span"); z.className = "size"; z.textContent = fmt(ipaFile.size);
   $("#ipaDrop").append(s, z);
+  showCurrentAppInfo(ipaFile);
 });
+/* 選択したIPAの現在のアプリ名・バンドルID等を、入力欄の薄い文字（placeholder）で示す。
+   目次とInfo.plistだけを読むので、大きなIPAでも重くならない。 */
+async function showCurrentAppInfo(file){
+  const setPh = (sel, v) => { const el = $(sel); if (el && v) el.placeholder = String(v); };
+  try {
+    const files = await readZipIndex(file);
+    let appKey = [...files.keys()].find(k => /^Payload\/[^/]+\.app\/$/.test(k));
+    if (!appKey){
+      const m = [...files.keys()].map(k => k.match(/^(Payload\/[^/]+\.app)\//)).find(Boolean);
+      if (m) appKey = m[1] + "/";
+    }
+    if (!appKey || !files.has(appKey + "Info.plist")) return;
+    const info = parsePlist(await extractEntry(file, files.get(appKey + "Info.plist")));
+    if (!info || typeof info !== "object") return;
+    setPh("#edName", info.CFBundleDisplayName || info.CFBundleName);
+    setPh("#edBundle", info.CFBundleIdentifier);
+    setPh("#edVer", info.CFBundleShortVersionString);
+    setPh("#edBuild", info.CFBundleVersion);
+    setPh("#edMinOS", info.MinimumOSVersion);
+    if (typeof updateProvNote === "function") updateProvNote();
+  } catch (e) { /* 読めなくてもパッチ実行時に判定する */ }
+}
 function renderPatches(){
   const list = $("#patchList");
   list.innerHTML = "";
